@@ -755,6 +755,16 @@ Transcript shown after formal submission.
 
 Use Markdown links or HTML media tags for simple embeds; use `media` for full controls or transcript behavior.
 
+Requested mandatory listening (only after confirming target runtime support):
+
+```mdx
+:::media{src="sample-audio.mp3" id="intro-listening" requireComplete=true title="Required listening" transcript="toggle"}
+Listen to the complete clip, then submit the page to save completion.
+:::
+```
+
+Use a page with a formal submit path and a real supplied media asset. This task is completion-only, not scored; unsubmitted playback is not persisted. Keep `id` stable for the same task and change it for a new task or raw-source copy. Do not add mandatory playback unless the source or user requests it. See the media notes in [syntax-inventory.md](syntax-inventory.md#media) for review, print and compatibility boundaries.
+
 ## External webpage links
 
 Use standard Markdown links in source credits and ordinary prose:

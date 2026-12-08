@@ -4,6 +4,10 @@ Maintenance update: 2026-10-08, local `welearn-ninja` commit `b8b080d4`; selecti
 
 Paths below are relative to the target `welearn-ninja` repository root. Locate that checkout from the current workspace or caller-provided path; the installed Skill directory is not the engine checkout.
 
+## Required media authoring update (2026-12-08)
+
+Media `requireComplete` guidance follows runtime `d901380f` and native Studio/companion commit `4c143ae2`. This records source capability, not a deployed minimum version. Verify the actual target runtime before authoring this optional requirement. See `mdx-scorm/User Manual.md` section 5.12.3, `packages/mdx-semantics/src/media-semantics.ts`, `mdx-scorm/src/components/RequiredMediaTask.tsx`, and `docs/plans/2026-12-08-required-media-authoring-followup.md` for implementation and local validation boundaries. Cloud Skill / Agent bindings remain separate and unchanged.
+
 ## Compatibility check and local-only documentation update (2026-10-08)
 
 The imported Skill revision `e286238c3682130a6ba0d0d0b9aed74b2b71d6fb` was checked against engine `4436115471d33eadfb0561391f63dc9affbe8e0c`: Skill format validation and 25 convention-checker tests passed, and 78 extracted MDX examples parsed through the current Markdown runtime pipeline. Between `b8b080d4` and that engine revision, changes in mdx-scorm and the relevant shared semantics/book-export packages were test-only. These checks do not establish complete scoring, browser or PDF acceptance.

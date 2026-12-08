@@ -1645,12 +1645,19 @@ Key attributes:
 - `muted=true|false`
 - `playsInline=true|false`
 - `rates`
+- `requireComplete=true|false` (default false)
+- `id` (page-unique task identity for required playback)
+- `scorm=false` disables the required playback task
 
 Notes:
 
 - Prefer `media` for a full audio/video player with transcript behavior.
 - Use Markdown image/media links or HTML `audio`/`video` for simpler media embeds.
 - `transcript=submitted` shows the transcript only after a formal submit path exists and the page has been submitted.
+- Only when the source or user requests mandatory playback, use `requireComplete=true` on a page with a formal submit path. Confirm the target runtime supports it; a local Skill update does not update deployed engines. Inline `:play` and raw audio/video do not gain this requirement.
+- Required playback blocks seeking and looping until complete, allows pauses and configured playback speeds, and contributes completion with zero score weight. Formal submission saves completion; unsubmitted playback is not a saved draft.
+- Use stable, page-unique explicit IDs. A new task needs a new ID: replacing only `src` keeps its existing saved completion. Source duplication must change the ID; Studio native duplication allocates a new one.
+- Choice explanation media is review content without a completion gate; read-only and disabled participation do not write learner completion. Static output keeps media/transcript rules without playback gates or saved state; `submitted` transcript remains a placeholder in both print profiles.
 
 Source of truth:
 
