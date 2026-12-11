@@ -361,7 +361,7 @@ Supported aliases in repo:
 
 Sections commonly used:
 
-- `[left]`, `[right]`, `[options]`, `[explanation]`
+- Optional `[stem]` (aliases `[prompt]`, `[content]`, `[题干]`), `[left]`, `[right]`, `[options]`, `[explanation]`
 
 Key attributes:
 
@@ -378,6 +378,7 @@ Notes:
 - Open mode accepts any non-empty selection.
 - Duplicate selections are allowed, but candidate display values across `[right]` and `[options]` must be unique. Repeating the same display value as two authored candidates raises a runtime error.
 - Prefer this block only when the source clearly contains left/right pairing material.
+- Preserve a source-provided prompt in `[stem]`; do not invent one. Missing, empty and whitespace-only stems render no prompt or placeholder. Markdown stems are editable in Studio and preserved in static exports; left/right pairing, scoring and standard interaction IDs remain unchanged. Learner UI has no automatic instruction or Left/Right headings. Game matching and memory matching retain their own grammar.
 
 Source of truth:
 

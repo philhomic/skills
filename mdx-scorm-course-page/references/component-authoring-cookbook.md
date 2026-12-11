@@ -203,6 +203,9 @@ Default:
 
 ```mdx
 :::matching
+[stem]
+Match each animal to its group.
+
 [left]
 Cat
 Eagle
@@ -217,6 +220,8 @@ Fish
 ```
 
 Use when each left item has a correct right match and item-level scoring matters. This includes evidence-to-function, statement-to-paragraph, and finding-to-claim relationships. Use `game-matching` for retry-until-complete matching practice.
+
+Put a source-provided instruction in optional `[stem]` (aliases: `[prompt]`, `[content]`, `[题干]`); do not invent an instruction when the source has none. Missing, empty, or whitespace-only stems display nothing. Ordinary matching no longer inserts fixed learner instructions or Left/Right headings. Keep `[left]` and `[right]` and their row correspondence; this stem rule does not apply to game matching or memory matching.
 
 ## Sorting
 
